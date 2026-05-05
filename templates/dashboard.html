@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard" class="nav-brand">
+                <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+                    <defs><linearGradient id="sg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+                    <rect width="32" height="32" rx="8" fill="#0a0e27" stroke="url(#sg)" stroke-width="1.5"/>
+                    <polygon points="12,8 12,24 26,16" fill="url(#sg)"/>
+                </svg>
+                <span class="brand-text">AutoTube</span>
+            </a>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="sidebar-link active" id="navDashboard">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="/create" class="sidebar-link" id="navCreate">
+                <i data-lucide="plus-circle"></i>
+                <span>Create Video</span>
+            </a>
+            <a href="/videos" class="sidebar-link" id="navVideos">
+                <i data-lucide="film"></i>
+                <span>My Videos</span>
+            </a>
+            <a href="#" class="sidebar-link" id="navResearch">
+                <i data-lucide="search"></i>
+                <span>Research Lab</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <img src="{{ session.get('user_avatar', 'https://ui-avatars.com/api/?name=User&background=7c3aed&color=fff&size=40') }}" alt="avatar" class="sidebar-avatar">
+                <div>
+                    <div class="sidebar-user-name">{{ session.get('user_name', 'User') }}</div>
+                    <div class="sidebar-user-email">{{ session.get('user_email', '') }}</div>
+                </div>
+            </div>
+            <a href="/logout" class="sidebar-link logout-link">
+                <i data-lucide="log-out"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button class="topbar-menu-btn" onclick="toggleSidebar()">
+                <i data-lucide="menu" style="width:22px;height:22px"></i>
+            </button>
+            <h2 class="topbar-title">Dashboard</h2>
+            <div class="topbar-actions">
+                <span class="badge badge-green">
+                    <i data-lucide="wifi" style="width:12px;height:12px"></i> Online
+                </span>
+            </div>
+        </header>
+
+        <div class="main-inner">
+            <!-- Welcome with Mascot -->
+            <div class="welcome-section animate-fade-in-up anime-welcome-banner" style="background:var(--bg-card); padding:24px; border-radius:var(--radius-lg); border:1px solid var(--border-glow);">
+                <div class="flex gap-lg align-center">
+                    <div class="anime-mascot anime-float">
+                        <div class="mascot-bubble">✨ Let's make something viral!</div>
+                        <img src="{{ url_for('static', filename='images/mascot.png') }}" alt="AutoTube Mascot" style="width:120px; height:auto; border-radius:50%;">
+                    </div>
+                    <div>
+                        <h1>Welcome back, <span class="text-gradient">{{ session.get('user_name', 'Creator') }}</span> 👋</h1>
+                        <p class="text-muted mt-sm">Ready to create your next viral video? I'm here to help!</p>
+                        <a href="/create" class="btn btn-glow mt-md">
+                            <i data-lucide="plus" style="width:18px;height:18px"></i>
+                            Create New Video
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats & Trend Radar -->
+            <div class="grid grid-4 mt-lg">
+                <div class="stat-card animate-fade-in-up stagger-1">
+                    <div class="stat-icon" style="background:var(--cyan-dim)">
+                        <i data-lucide="video" style="color:var(--cyan)"></i>
+                    </div>
+                    <div class="stat-value" data-target="{{ stats.total_videos }}">{{ stats.total_videos }}</div>
+                    <div class="stat-label">Videos Created</div>
+                </div>
+                <div class="stat-card animate-fade-in-up stagger-2">
+                    <div class="stat-icon" style="background:var(--green-dim)">
+                        <i data-lucide="check-circle" style="color:var(--green)"></i>
+                    </div>
+                    <div class="stat-value" data-target="{{ stats.ready_videos }}">{{ stats.ready_videos }}</div>
+                    <div class="stat-label">Ready to Upload</div>
+                </div>
+                <div class="stat-card animate-fade-in-up stagger-3">
+                    <div class="stat-icon" style="background:var(--purple-dim)">
+                        <i data-lucide="eye" style="color:var(--purple)"></i>
+                    </div>
+                    <div class="stat-value" data-target="{{ stats.total_views }}">{{ stats.total_views }}</div>
+                    <div class="stat-label">Estimated Views</div>
+                </div>
+                
+                <!-- NEW: Trend Radar -->
+                <div class="stat-card animate-fade-in-up stagger-4" style="border-color:var(--magenta);">
+                    <div class="stat-icon" style="background:var(--magenta-dim)">
+                        <i data-lucide="radar" style="color:var(--magenta)" class="animate-spin" style="animation-duration: 3s;"></i>
+                    </div>
+                    <div class="stat-label" style="margin-top:12px; font-weight:bold; color:var(--text-primary);">Hot Topic:</div>
+                    <div class="badge badge-magenta mt-sm float-slow" style="font-size:0.8rem;">#AIin2026</div>
+                </div>
+            </div>
+            </div>
+
+            <!-- Quick Actions + Recent Videos -->
+            <div class="dashboard-grid mt-xl">
+                <!-- Recent Videos -->
+                <div class="dashboard-section">
+                    <div class="flex-between mb-lg">
+                        <h3>Recent Videos</h3>
+                        <a href="/videos" class="text-cyan text-sm">View All →</a>
+                    </div>
+
+                    {% if videos %}
+                    <div class="video-list">
+                        {% for video in videos[:5] %}
+                        <div class="video-row glass-card">
+                            <div class="video-thumb">
+                                <i data-lucide="film" style="width:24px;height:24px;color:var(--cyan)"></i>
+                            </div>
+                            <div class="video-info">
+                                <div class="video-title">{{ video.title }}</div>
+                                <div class="video-meta text-muted text-sm">
+                                    {{ video.tone | capitalize }} • {{ video.duration }}s • {{ video.created_at.strftime('%b %d, %Y') }}
+                                </div>
+                            </div>
+                            <span class="badge {% if video.status == 'ready' %}badge-green{% elif video.status == 'generating' %}badge-amber{% else %}badge-purple{% endif %}">
+                                {{ video.status }}
+                            </span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i data-lucide="film" style="width:48px;height:48px;color:var(--text-muted)"></i>
+                        </div>
+                        <h4>No videos yet</h4>
+                        <p class="text-muted text-sm">Create your first AI-powered video to get started!</p>
+                        <a href="/create" class="btn btn-primary mt-md">
+                            <i data-lucide="plus" style="width:16px;height:16px"></i> Create First Video
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Getting Started Guide -->
+                <div class="dashboard-section">
+                    <h3 class="mb-lg">Getting Started</h3>
+                    <div class="guide-steps">
+                        <div class="guide-step">
+                            <div class="guide-step-num">1</div>
+                            <div>
+                                <div class="guide-step-title">Enter Your Topic</div>
+                                <div class="text-muted text-sm">Describe your video idea or paste a topic</div>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <div class="guide-step-num">2</div>
+                            <div>
+                                <div class="guide-step-title">AI Researches & Writes</div>
+                                <div class="text-muted text-sm">Gemini AI finds trends and writes a viral script</div>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <div class="guide-step-num">3</div>
+                            <div>
+                                <div class="guide-step-title">Customize & Generate</div>
+                                <div class="text-muted text-sm">Pick a character, voice, and generate your video</div>
+                            </div>
+                        </div>
+                        <div class="guide-step">
+                            <div class="guide-step-num">4</div>
+                            <div>
+                                <div class="guide-step-title">Upload to YouTube</div>
+                                <div class="text-muted text-sm">One-click upload with AI-optimized metadata</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

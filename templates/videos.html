@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+{% block title %}My Videos{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard" class="nav-brand">
+                <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+                    <defs><linearGradient id="sg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+                    <rect width="32" height="32" rx="8" fill="#0a0e27" stroke="url(#sg)" stroke-width="1.5"/>
+                    <polygon points="12,8 12,24 26,16" fill="url(#sg)"/>
+                </svg>
+                <span class="brand-text">AutoTube</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="sidebar-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+            <a href="/create" class="sidebar-link"><i data-lucide="plus-circle"></i><span>Create Video</span></a>
+            <a href="/videos" class="sidebar-link active"><i data-lucide="film"></i><span>My Videos</span></a>
+            <a href="#" class="sidebar-link"><i data-lucide="search"></i><span>Research Lab</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <img src="{{ session.get('user_avatar', 'https://ui-avatars.com/api/?name=User&background=7c3aed&color=fff&size=40') }}" alt="avatar" class="sidebar-avatar">
+                <div>
+                    <div class="sidebar-user-name">{{ session.get('user_name', 'User') }}</div>
+                    <div class="sidebar-user-email">{{ session.get('user_email', '') }}</div>
+                </div>
+            </div>
+            <a href="/logout" class="sidebar-link logout-link"><i data-lucide="log-out"></i><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <button class="topbar-menu-btn" onclick="toggleSidebar()"><i data-lucide="menu" style="width:22px;height:22px"></i></button>
+            <h2 class="topbar-title">My Videos</h2>
+            <div class="topbar-actions">
+                <a href="/create" class="btn btn-primary btn-sm"><i data-lucide="plus" style="width:14px;height:14px"></i> New Video</a>
+            </div>
+        </header>
+
+        <div class="main-inner">
+            {% if videos %}
+            <div class="grid grid-3">
+                {% for video in videos %}
+                <div class="glass-card video-card-full animate-fade-in-up stagger-{{ loop.index % 6 + 1 }}">
+                    <div class="video-card-thumb">
+                        <div class="video-card-icon">
+                            <i data-lucide="play-circle" style="width:40px;height:40px;color:var(--cyan)"></i>
+                        </div>
+                        <span class="badge {% if video.status == 'ready' %}badge-green{% else %}badge-purple{% endif %}" style="position:absolute;top:12px;right:12px">{{ video.status }}</span>
+                    </div>
+                    <div class="video-card-body">
+                        <h4 class="video-card-title">{{ video.title }}</h4>
+                        <p class="text-muted text-sm">{{ video.tone | capitalize }} • {{ video.duration }}s • {{ video.character | capitalize }}</p>
+                        <div class="flex gap-sm mt-md flex-wrap">
+                            <span class="badge badge-cyan">{{ video.created_at.strftime('%b %d') }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state" style="padding:80px 20px">
+                <div class="empty-icon">
+                    <i data-lucide="film" style="width:48px;height:48px;color:var(--text-muted)"></i>
+                </div>
+                <h3>No videos yet</h3>
+                <p class="text-muted mt-sm">Create your first AI-powered YouTube video!</p>
+                <a href="/create" class="btn btn-glow mt-lg">
+                    <i data-lucide="plus" style="width:18px;height:18px"></i> Create Your First Video
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+
+<style>
+.video-card-full { padding: 0; overflow: hidden; }
+.video-card-thumb {
+    height: 160px;
+    background: linear-gradient(135deg, var(--bg-surface), var(--bg-secondary));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+.video-card-icon { opacity: 0.5; transition: all 0.3s; }
+.video-card-full:hover .video-card-icon { opacity: 1; transform: scale(1.1); }
+.video-card-body { padding: 16px 20px; }
+.video-card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+</style>
+
+<script>
+function toggleSidebar() { document.getElementById('sidebar').classList.toggle('open'); }
+</script>
+{% endblock %}

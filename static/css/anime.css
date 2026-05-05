@@ -1,0 +1,514 @@
+/* ============================================
+   AutoTube — Anime / Kawaii Theme Layer 🌸
+   Overlays on top of base.css design system
+   ============================================ */
+
+/* ---------- Anime Color Extensions ---------- */
+:root {
+    --sakura:       #ff6eb4;
+    --sakura-dim:   rgba(255, 110, 180, 0.15);
+    --sakura-glow:  rgba(255, 110, 180, 0.45);
+    --gold:         #ffd700;
+    --gold-dim:     rgba(255, 215, 0, 0.12);
+    --sky-blue:     #87ceeb;
+    --neon-pink:    #ff1493;
+    --neon-mint:    #00ffcc;
+    --neon-lavender:#bf5fff;
+
+    /* Anime gradient overrides (used selectively) */
+    --gradient-anime: linear-gradient(135deg, #ff6eb4 0%, #7c3aed 50%, #00d4ff 100%);
+    --gradient-sakura: linear-gradient(135deg, #ff6eb4 0%, #ff9cde 100%);
+    --gradient-neon:   linear-gradient(135deg, #00ffcc 0%, #bf5fff 50%, #ff6eb4 100%);
+    --shadow-glow-sakura: 0 0 20px rgba(255,110,180,0.35), 0 0 60px rgba(255,110,180,0.1);
+}
+
+/* ============================================
+   Sakura Petal Particles (injected via JS)
+   ============================================ */
+@keyframes petalFall {
+    0%   { transform: translateY(-60px) rotate(0deg) translateX(0); opacity: 1; }
+    50%  { transform: translateY(50vh)  rotate(180deg) translateX(30px); opacity: 0.8; }
+    100% { transform: translateY(110vh) rotate(360deg) translateX(-20px); opacity: 0; }
+}
+
+.sakura-petal {
+    position: fixed;
+    top: -60px;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.7;
+    animation: petalFall linear infinite;
+    border-radius: 0 50% 0 50%;
+    background: linear-gradient(135deg, #ffb7d5, #ff6eb4);
+    filter: blur(0.5px) drop-shadow(0 0 3px rgba(255,110,180,0.4));
+}
+
+/* ============================================
+   Anime Mascot
+   ============================================ */
+.anime-mascot {
+    position: relative;
+    display: inline-block;
+}
+
+.anime-mascot img {
+    filter: drop-shadow(0 0 18px rgba(255,110,180,0.5))
+            drop-shadow(0 0 40px rgba(124,58,237,0.3));
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 0.35s ease;
+}
+
+.anime-mascot:hover img {
+    transform: scale(1.08) rotate(-3deg);
+    filter: drop-shadow(0 0 28px rgba(255,110,180,0.7))
+            drop-shadow(0 0 60px rgba(0,212,255,0.4));
+}
+
+/* Speech bubble that appears on hover */
+.mascot-bubble {
+    position: absolute;
+    top: -52px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.85);
+    background: var(--bg-glass);
+    border: 1px solid var(--sakura);
+    border-radius: 12px;
+    padding: 6px 14px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sakura);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    transition: all 0.25s ease;
+    box-shadow: 0 0 12px var(--sakura-glow);
+}
+
+.mascot-bubble::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid var(--sakura);
+}
+
+.anime-mascot:hover .mascot-bubble {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* ============================================
+   Anime Float Animation (replaces float-slow)
+   ============================================ */
+@keyframes animeFloat {
+    0%   { transform: translateY(0px) rotate(0deg); }
+    25%  { transform: translateY(-8px) rotate(1deg); }
+    50%  { transform: translateY(-14px) rotate(0deg); }
+    75%  { transform: translateY(-8px) rotate(-1deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.anime-float {
+    animation: animeFloat 4s ease-in-out infinite;
+}
+
+/* ============================================
+   Star Sparkle Element (decorative ✦)
+   ============================================ */
+@keyframes sparkle {
+    0%,100% { opacity: 0; transform: scale(0) rotate(0deg); }
+    50%      { opacity: 1; transform: scale(1) rotate(45deg); }
+}
+
+.sparkle {
+    display: inline-block;
+    animation: sparkle 1.6s ease-in-out infinite;
+    color: var(--gold);
+    text-shadow: 0 0 8px var(--gold);
+    font-size: 1.1em;
+}
+
+.sparkle:nth-child(2) { animation-delay: 0.4s; }
+.sparkle:nth-child(3) { animation-delay: 0.8s; }
+
+/* ============================================
+   Neon Kanji / Glyph Decorations
+   ============================================ */
+.anime-glyph {
+    position: fixed;
+    font-family: 'Noto Serif JP', serif;
+    font-size: clamp(60px, 8vw, 120px);
+    font-weight: 900;
+    opacity: 0.03;
+    pointer-events: none;
+    z-index: 0;
+    color: var(--cyan);
+    user-select: none;
+    animation: glyphDrift 20s ease-in-out infinite;
+}
+
+@keyframes glyphDrift {
+    0%,100% { transform: translateY(0) rotate(-5deg); opacity: 0.03; }
+    50%      { transform: translateY(-30px) rotate(5deg); opacity: 0.05; }
+}
+
+/* ============================================
+   Manga Speed Lines (hover accent)
+   ============================================ */
+.manga-lines {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background:
+        repeating-conic-gradient(
+            from 0deg at 50% 50%,
+            transparent 0deg,
+            transparent 8deg,
+            rgba(0,212,255,0.02) 8deg,
+            rgba(0,212,255,0.02) 9deg
+        );
+}
+
+.glass-card:hover .manga-lines,
+.stat-card:hover .manga-lines {
+    opacity: 1;
+}
+
+/* ============================================
+   Anime Badge Variants
+   ============================================ */
+.badge-sakura {
+    background: var(--sakura-dim);
+    color: var(--sakura);
+}
+
+.badge-gold {
+    background: var(--gold-dim);
+    color: var(--gold);
+}
+
+/* ============================================
+   Neon Glow Text (anime-hero-text)
+   ============================================ */
+.neon-text {
+    text-shadow:
+        0 0 6px  var(--cyan),
+        0 0 14px var(--cyan),
+        0 0 30px rgba(0,212,255,0.4);
+}
+
+.neon-text-pink {
+    text-shadow:
+        0 0 6px  var(--sakura),
+        0 0 14px var(--sakura),
+        0 0 30px rgba(255,110,180,0.4);
+    color: var(--sakura) !important;
+    -webkit-text-fill-color: var(--sakura) !important;
+}
+
+/* ============================================
+   Anime Chip (active = sakura pink)
+   ============================================ */
+.chip.anime-active {
+    background: var(--sakura-dim);
+    border-color: var(--sakura);
+    color: var(--sakura);
+}
+
+/* ============================================
+   Character Card (Step 4) — anime upgrade
+   ============================================ */
+.character-card {
+    position: relative;
+    text-align: center;
+    padding: 16px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    background: var(--bg-glass);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    overflow: hidden;
+}
+
+.character-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--gradient-anime);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: inherit;
+    z-index: 0;
+}
+
+.character-card:hover::before,
+.character-card.active::before {
+    opacity: 0.08;
+}
+
+.character-card:hover,
+.character-card.active {
+    border-color: var(--sakura);
+    box-shadow: var(--shadow-glow-sakura);
+    transform: translateY(-6px) scale(1.04);
+}
+
+.character-card.active {
+    border-color: var(--cyan);
+    box-shadow: var(--shadow-glow-cyan);
+}
+
+.character-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 10px;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    transition: box-shadow 0.3s ease;
+}
+
+.character-card:hover .character-avatar,
+.character-card.active .character-avatar {
+    box-shadow: 0 0 0 3px var(--sakura), 0 0 20px var(--sakura-glow);
+}
+
+.character-card span {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    position: relative;
+    z-index: 1;
+}
+
+.character-card.active span,
+.character-card:hover span {
+    color: var(--text-primary);
+}
+
+/* ============================================
+   Sidebar Anime Accent Line
+   ============================================ */
+.sidebar-link.active {
+    position: relative;
+    background: linear-gradient(90deg, rgba(255,110,180,0.1), rgba(0,212,255,0.1));
+    color: var(--cyan);
+}
+
+.sidebar-link.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--gradient-anime);
+    box-shadow: 0 0 8px var(--sakura-glow);
+}
+
+/* ============================================
+   Stat Card Anime Aura (hover)
+   ============================================ */
+.stat-card:hover {
+    border-color: var(--sakura);
+    box-shadow: var(--shadow-glow-sakura);
+}
+
+/* ============================================
+   Welcome Section Anime Banner
+   ============================================ */
+.anime-welcome-banner {
+    background: linear-gradient(135deg,
+        rgba(255,110,180,0.06) 0%,
+        rgba(124,58,237,0.08) 50%,
+        rgba(0,212,255,0.06) 100%
+    );
+    border-color: rgba(255,110,180,0.3) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.anime-welcome-banner::after {
+    content: '✦ ✦ ✦';
+    position: absolute;
+    right: 24px;
+    top: 12px;
+    font-size: 0.75rem;
+    letter-spacing: 6px;
+    color: var(--sakura);
+    opacity: 0.4;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+/* ============================================
+   Anime Progress Bar (wizard steps)
+   ============================================ */
+.wizard-step-num {
+    position: relative;
+    overflow: visible;
+}
+
+.wizard-step.active .wizard-step-num {
+    background: var(--gradient-anime) !important;
+    box-shadow: 0 0 12px var(--sakura-glow), 0 0 24px rgba(124,58,237,0.3);
+}
+
+@keyframes starPop {
+    0%   { transform: scale(0) rotate(0deg); opacity: 1; }
+    60%  { transform: scale(1.4) rotate(30deg); opacity: 0.8; }
+    100% { transform: scale(1) rotate(20deg); opacity: 0; }
+}
+
+/* ============================================
+   Topbar Anime Glow Border
+   ============================================ */
+.topbar {
+    border-bottom-color: rgba(255,110,180,0.2) !important;
+    background: rgba(5,8,22,0.88) !important;
+}
+
+/* ============================================
+   Anime Tooltip (appears on AI badges)
+   ============================================ */
+[data-anime-tip] {
+    position: relative;
+    cursor: help;
+}
+
+[data-anime-tip]::after {
+    content: attr(data-anime-tip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%) scale(0.9);
+    background: var(--bg-glass);
+    border: 1px solid var(--sakura);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-size: 0.72rem;
+    color: var(--sakura);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    backdrop-filter: blur(12px);
+    transition: all 0.2s ease;
+    box-shadow: 0 0 10px var(--sakura-glow);
+}
+
+[data-anime-tip]:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* ============================================
+   Anime Scrollbar Override
+   ============================================ */
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--sakura), var(--purple));
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--neon-pink), var(--cyan));
+}
+
+/* ============================================
+   Typing Indicator (script loading)
+   ============================================ */
+.typing-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 12px auto;
+}
+
+.typing-indicator span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--gradient-anime);
+    animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; background: var(--gradient-primary); }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; background: var(--gradient-sakura); }
+
+@keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30%            { transform: translateY(-12px); }
+}
+
+/* ============================================
+   Anime Panel Decoration (wizard-panel-inner)
+   ============================================ */
+.wizard-panel-inner {
+    position: relative;
+}
+
+.wizard-panel-inner::before {
+    content: '✦';
+    position: absolute;
+    top: -2px;
+    right: 0;
+    font-size: 1.4rem;
+    color: var(--sakura);
+    opacity: 0.35;
+    animation: sparkle 2.5s ease-in-out infinite;
+    pointer-events: none;
+}
+
+/* ============================================
+   "AI Ready" badge anime glow
+   ============================================ */
+#aiStatusBadge {
+    background: var(--sakura-dim) !important;
+    color: var(--sakura) !important;
+    border: 1px solid var(--sakura);
+    animation: sakuraPulse 2s ease-in-out infinite;
+}
+
+@keyframes sakuraPulse {
+    0%,100% { box-shadow: 0 0 6px var(--sakura-glow); }
+    50%      { box-shadow: 0 0 14px var(--sakura-glow), 0 0 28px rgba(255,110,180,0.2); }
+}
+
+/* ============================================
+   Neon Grid Background (app body overlay)
+   ============================================ */
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,110,180,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,110,180,0.015) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ============================================
+   Responsive: shrink mascot on mobile
+   ============================================ */
+@media (max-width: 768px) {
+    .anime-mascot img { width: 80px !important; }
+    .mascot-bubble { font-size: 0.7rem; top: -44px; }
+    .anime-glyph { font-size: 50px; }
+}

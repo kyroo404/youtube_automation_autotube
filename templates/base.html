@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AutoTube{% endblock %} | AI YouTube Automation</title>
+    <meta name="description" content="{% block meta_desc %}AutoTube — Turn your ideas into viral YouTube videos with AI-powered research, script writing, and animated character generation. Free forever.{% endblock %}">
+    <meta property="og:title" content="AutoTube — AI YouTube Automation">
+    <meta property="og:description" content="Turn ideas into viral YouTube videos. AI research, scripts, animated characters, and voiceover — all free.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/anime.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@900&display=swap" rel="stylesheet">
+    {% block extra_css %}{% endblock %}
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    {% block body %}{% endblock %}
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Floating Suggestion Box -->
+    <button class="suggestion-fab" onclick="toggleSuggestionBox()">
+        <i data-lucide="message-square" style="width:24px;height:24px"></i>
+    </button>
+    <div class="suggestion-modal-overlay" id="suggestionModal" onclick="if(event.target===this)toggleSuggestionBox()">
+        <div class="suggestion-modal animate-scale-in">
+            <div class="flex-between mb-md">
+                <h3><i data-lucide="lightbulb" style="color:var(--amber)"></i> Suggestion Box</h3>
+                <button class="btn-icon" onclick="toggleSuggestionBox()"><i data-lucide="x"></i></button>
+            </div>
+            <p class="text-sm text-muted mb-md">Have an idea for a new feature? Found a bug? Let us know!</p>
+            <textarea id="suggestionText" class="form-textarea mb-md" rows="4" placeholder="I think it would be cool if..."></textarea>
+            <button class="btn btn-glow w-100" onclick="submitSuggestion()">Send Suggestion</button>
+        </div>
+    </div>
+
+    <!-- Anime Theme Init -->
+    <script>
+    (function initAnimeTheme() {
+        // ── Sakura Petal Rain ──
+        const petalColors = [
+            ['#ffb7d5','#ff6eb4'],
+            ['#d4b7ff','#7c3aed'],
+            ['#b7e8ff','#00d4ff'],
+            ['#ffd7b7','#f59e0b']
+        ];
+        const petalCount = 18;
+        for (let i = 0; i < petalCount; i++) {
+            const p = document.createElement('div');
+            p.className = 'sakura-petal';
+            const c = petalColors[Math.floor(Math.random() * petalColors.length)];
+            p.style.cssText = [
+                `left:${Math.random()*100}vw`,
+                `animation-duration:${6 + Math.random()*10}s`,
+                `animation-delay:${-Math.random()*12}s`,
+                `width:${8 + Math.random()*10}px`,
+                `height:${8 + Math.random()*10}px`,
+                `background:linear-gradient(135deg,${c[0]},${c[1]})`,
+                `opacity:${0.3 + Math.random()*0.5}`,
+                `border-radius:${Math.random()>0.5?'0 50% 0 50%':'50% 0 50% 0'}`,
+                `transform:rotate(${Math.random()*360}deg)`
+            ].join(';');
+            document.body.prepend(p);
+        }
+
+        // ── Decorative Kanji Glyphs ──
+        const glyphs = ['動', '夢', '星', '光', '創'];
+        const positions = [
+            {top:'8vh',left:'2vw'},
+            {top:'35vh',right:'2vw'},
+            {bottom:'15vh',left:'1vw'},
+            {top:'60vh',right:'4vw'},
+            {bottom:'5vh',left:'45vw'}
+        ];
+        glyphs.forEach((g, i) => {
+            const el = document.createElement('div');
+            el.className = 'anime-glyph';
+            el.textContent = g;
+            Object.assign(el.style, positions[i]);
+            el.style.animationDelay = `${i * 3}s`;
+            document.body.prepend(el);
+        });
+    })();
+    </script>
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

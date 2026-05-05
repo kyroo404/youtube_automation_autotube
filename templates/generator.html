@@ -1,0 +1,461 @@
+{% extends "base.html" %}
+{% block title %}Create Video{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/generator.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/character.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="/dashboard" class="nav-brand">
+                <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+                    <defs><linearGradient id="sg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+                    <rect width="32" height="32" rx="8" fill="#0a0e27" stroke="url(#sg)" stroke-width="1.5"/>
+                    <polygon points="12,8 12,24 26,16" fill="url(#sg)"/>
+                </svg>
+                <span class="brand-text">AutoTube</span>
+            </a>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/dashboard" class="sidebar-link"><i data-lucide="layout-dashboard"></i><span>Dashboard</span></a>
+            <a href="/create" class="sidebar-link active"><i data-lucide="plus-circle"></i><span>Create Video</span></a>
+            <a href="/videos" class="sidebar-link"><i data-lucide="film"></i><span>My Videos</span></a>
+            <a href="#" class="sidebar-link"><i data-lucide="search"></i><span>Research Lab</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <img src="{{ session.get('user_avatar', 'https://ui-avatars.com/api/?name=User&background=7c3aed&color=fff&size=40') }}" alt="avatar" class="sidebar-avatar">
+                <div>
+                    <div class="sidebar-user-name">{{ session.get('user_name', 'User') }}</div>
+                    <div class="sidebar-user-email">{{ session.get('user_email', '') }}</div>
+                </div>
+            </div>
+            <a href="/logout" class="sidebar-link logout-link"><i data-lucide="log-out"></i><span>Logout</span></a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main-content">
+        <header class="topbar">
+            <button class="topbar-menu-btn" onclick="toggleSidebar()"><i data-lucide="menu" style="width:22px;height:22px"></i></button>
+            <h2 class="topbar-title">Create Video</h2>
+            <div class="topbar-actions">
+                <span class="badge badge-cyan" id="aiStatusBadge">
+                    <i data-lucide="sparkles" style="width:12px;height:12px"></i> AI Ready
+                </span>
+            </div>
+        </header>
+
+        <div class="main-inner">
+            <!-- Step Progress -->
+            <div class="wizard-progress animate-fade-in-up">
+                <div class="wizard-step active" data-step="1">
+                    <div class="wizard-step-num">1</div>
+                    <span>Topic</span>
+                </div>
+                <div class="wizard-connector"><div class="wizard-connector-fill" id="conn1"></div></div>
+                <div class="wizard-step" data-step="2">
+                    <div class="wizard-step-num">2</div>
+                    <span>Research</span>
+                </div>
+                <div class="wizard-connector"><div class="wizard-connector-fill" id="conn2"></div></div>
+                <div class="wizard-step" data-step="3">
+                    <div class="wizard-step-num">3</div>
+                    <span>Script</span>
+                </div>
+                <div class="wizard-connector"><div class="wizard-connector-fill" id="conn3"></div></div>
+                <div class="wizard-step" data-step="4">
+                    <div class="wizard-step-num">4</div>
+                    <span>Character</span>
+                </div>
+                <div class="wizard-connector"><div class="wizard-connector-fill" id="conn4"></div></div>
+                <div class="wizard-step" data-step="5">
+                    <div class="wizard-step-num">5</div>
+                    <span>Preview</span>
+                </div>
+            </div>
+
+            <!-- STEP 1: Topic & Prompt -->
+            <div class="wizard-panel active" id="step1">
+                <div class="wizard-panel-inner animate-fade-in-up">
+                    <h2>What's your video about?</h2>
+                    <p class="text-muted mt-sm mb-xl">Enter your topic and our AI will research trends and create viral content.</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Video Topic / Idea</label>
+                        <textarea class="form-textarea" id="topicInput" rows="4" placeholder="e.g. The future of AI in 2026 — what nobody is telling you..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Niche</label>
+                        <div class="chip-group" id="nicheChips">
+                            <button class="chip active" data-value="technology">🖥️ Technology</button>
+                            <button class="chip" data-value="gaming">🎮 Gaming</button>
+                            <button class="chip" data-value="education">📚 Education</button>
+                            <button class="chip" data-value="finance">💰 Finance</button>
+                            <button class="chip" data-value="comedy">😂 Comedy</button>
+                            <button class="chip" data-value="lifestyle">🌟 Lifestyle</button>
+                            <button class="chip" data-value="health">🏥 Health</button>
+                            <button class="chip" data-value="science">🔬 Science</button>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex:1">
+                            <label class="form-label">Tone</label>
+                            <select class="form-select" id="toneSelect">
+                                <option value="educational">📖 Educational</option>
+                                <option value="funny">😄 Funny</option>
+                                <option value="dramatic">🎭 Dramatic</option>
+                                <option value="motivational">🔥 Motivational</option>
+                                <option value="serious">🧐 Serious</option>
+                                <option value="casual">☕ Casual</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex:1">
+                            <label class="form-label">Duration</label>
+                            <select class="form-select" id="durationSelect">
+                                <option value="30">30 seconds</option>
+                                <option value="60" selected>60 seconds</option>
+                                <option value="90">90 seconds</option>
+                                <option value="180">3 minutes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <a href="/dashboard" class="btn btn-ghost">Cancel</a>
+                        <button class="btn btn-glow" onclick="startResearch()">
+                            <i data-lucide="search" style="width:18px;height:18px"></i>
+                            Start AI Research
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: AI Research -->
+            <div class="wizard-panel" id="step2">
+                <div class="wizard-panel-inner">
+                    <h2><i data-lucide="brain" style="width:28px;height:28px;color:var(--cyan)"></i> AI Research Report</h2>
+                    <p class="text-muted mt-sm mb-lg">Our AI analyzed trends and found these insights:</p>
+
+                    <!-- Loading state -->
+                    <div class="research-loading" id="researchLoading">
+                        <div class="anime-mascot anime-float" style="display:inline-block;">
+                            <div class="mascot-bubble">🔍 Digging through the internet...</div>
+                            <img src="{{ url_for('static', filename='images/mascot_thinking.png') }}" style="width:100px; filter: drop-shadow(0 0 15px rgba(0,212,255,0.5));" alt="Mascot thinking">
+                        </div>
+                        <div class="spinner" style="margin: 0 auto;"></div>
+                        <p class="mt-md text-muted" id="researchStatus">Researching trends...</p>
+                        <div class="progress-bar mt-md" style="max-width:400px;margin:12px auto 0">
+                            <div class="progress-bar-fill" id="researchProgress" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <!-- Results -->
+                    <div class="research-results" id="researchResults" style="display:none">
+                        <div class="research-grid">
+                            <div class="research-card glass-card">
+                                <h4><i data-lucide="trending-up" style="width:18px;height:18px;color:var(--cyan)"></i> Trending Angles</h4>
+                                <ul id="researchAngles" class="research-list"></ul>
+                            </div>
+                            <div class="research-card glass-card">
+                                <h4><i data-lucide="zap" style="width:18px;height:18px;color:var(--amber)"></i> Viral Hooks</h4>
+                                <ul id="researchHooks" class="research-list"></ul>
+                            </div>
+                            <div class="research-card glass-card">
+                                <h4><i data-lucide="bar-chart-3" style="width:18px;height:18px;color:var(--green)"></i> Key Facts</h4>
+                                <ul id="researchFacts" class="research-list"></ul>
+                            </div>
+                            <div class="research-card glass-card">
+                                <h4><i data-lucide="tag" style="width:18px;height:18px;color:var(--purple)"></i> SEO Keywords</h4>
+                                <div id="researchKeywords" class="chip-group"></div>
+                            </div>
+                        </div>
+
+                        <div class="research-meta glass-card mt-lg">
+                            <div class="flex-between flex-wrap gap-md">
+                                <div>
+                                    <span class="text-sm text-muted">Target Audience:</span>
+                                    <span id="researchAudience" class="text-sm"></span>
+                                </div>
+                                <div>
+                                    <span class="text-sm text-muted">Interest Level:</span>
+                                    <span id="researchInterest" class="badge badge-green"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="wizard-actions mt-xl">
+                            <button class="btn btn-ghost" onclick="goToStep(1)">
+                                <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Back
+                            </button>
+                            <button class="btn btn-glow" onclick="generateScript()">
+                                <i data-lucide="pen-tool" style="width:18px;height:18px"></i>
+                                Generate Script
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Script -->
+            <div class="wizard-panel" id="step3">
+                <div class="wizard-panel-inner">
+                    <h2><i data-lucide="file-text" style="width:28px;height:28px;color:var(--purple)"></i> Generated Script</h2>
+                    <p class="text-muted mt-sm mb-lg">Review and edit your AI-generated script:</p>
+
+                    <div class="script-loading" id="scriptLoading">
+                        <div class="anime-mascot anime-float" style="display:inline-block; margin-bottom:16px;">
+                            <div class="mascot-bubble">✍️ Writing your viral script...</div>
+                            <img src="{{ url_for('static', filename='images/mascot_thinking.png') }}" style="width:100px; filter: drop-shadow(0 0 15px rgba(124,58,237,0.5));" alt="Mascot writing">
+                        </div>
+                        <div class="typing-indicator">
+                            <span></span><span></span><span></span>
+                        </div>
+                        <p class="mt-md text-muted">Writing viral script...</p>
+                    </div>
+
+                    <div class="script-results" id="scriptResults" style="display:none">
+                        <div class="script-header glass-card mb-lg">
+                            <label class="form-label">Video Title</label>
+                            <input type="text" class="form-input script-title-input" id="scriptTitle">
+                            <div class="flex gap-md mt-md flex-wrap">
+                                <span class="badge badge-cyan" id="scriptWordCount">0 words</span>
+                                <span class="badge badge-purple" id="scriptDuration">~0s</span>
+                                <span class="badge badge-green" id="scriptThumbnail"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Script</label>
+                            <textarea class="form-textarea script-textarea" id="scriptBody" rows="12"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-textarea" id="scriptDesc" rows="4"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Tags</label>
+                            <div id="scriptTags" class="chip-group"></div>
+                        </div>
+
+                        <div class="flex gap-md mt-md">
+                            <button class="btn btn-ghost btn-sm" onclick="regenerateScript()">
+                                <i data-lucide="refresh-cw" style="width:14px;height:14px"></i> Regenerate
+                            </button>
+                        </div>
+
+                        <div class="wizard-actions mt-xl">
+                            <button class="btn btn-ghost" onclick="goToStep(2)">
+                                <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Back
+                            </button>
+                            <button class="btn btn-glow" onclick="goToStep(4)">
+                                Choose Character
+                                <i data-lucide="arrow-right" style="width:18px;height:18px"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: Character & Voice -->
+            <div class="wizard-panel" id="step4">
+                <div class="wizard-panel-inner">
+                    <h2><i data-lucide="user" style="width:28px;height:28px;color:var(--magenta)"></i> Character & Voice</h2>
+                    <p class="text-muted mt-sm mb-lg">Choose your animated character and voice style:</p>
+
+                    <div class="form-group">
+                        <label class="form-label">Select Character</label>
+                        <div class="character-grid" id="characterGrid">
+                            <div class="character-card active" data-character="nova" onclick="selectCharacter(this)">
+                                <div class="character-avatar" style="background:linear-gradient(135deg,#00d4ff,#7c3aed)">🤖</div>
+                                <span>Nova</span>
+                            </div>
+                            <div class="character-card" data-character="luna" onclick="selectCharacter(this)">
+                                <div class="character-avatar" style="background:linear-gradient(135deg,#f43f5e,#7c3aed)">👩‍🚀</div>
+                                <span>Luna</span>
+                            </div>
+                            <div class="character-card" data-character="max" onclick="selectCharacter(this)">
+                                <div class="character-avatar" style="background:linear-gradient(135deg,#10b981,#00d4ff)">🧑‍💻</div>
+                                <span>Max</span>
+                            </div>
+                            <div class="character-card" data-character="pixel" onclick="selectCharacter(this)">
+                                <div class="character-avatar" style="background:linear-gradient(135deg,#f59e0b,#f43f5e)">🎮</div>
+                                <span>Pixel</span>
+                            </div>
+                            <div class="character-card" data-character="sage" onclick="selectCharacter(this)">
+                                <div class="character-avatar" style="background:linear-gradient(135deg,#7c3aed,#f43f5e)">🧙</div>
+                                <span>Sage</span>
+                            </div>
+                            <div class="character-card" data-character="echo" onclick="selectCharacter(this)">
+                                <div class="character-avatar" style="background:linear-gradient(135deg,#00d4ff,#10b981)">🎤</div>
+                                <span>Echo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" style="flex:1">
+                            <label class="form-label">Voice Style</label>
+                            <select class="form-select" id="voiceSelect">
+                                <option value="en-female-calm">👩 Female — Calm</option>
+                                <option value="en-female-energetic">👩 Female — Energetic</option>
+                                <option value="en-male-calm">👨 Male — Calm</option>
+                                <option value="en-male-energetic">👨 Male — Energetic</option>
+                                <option value="en-neutral-dramatic">🎭 Neutral — Dramatic</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="flex:1">
+                            <label class="form-label">Background Scene</label>
+                            <select class="form-select" id="bgSelect">
+                                <option value="studio">🎬 Modern Studio</option>
+                                <option value="space">🌌 Space / Cosmic</option>
+                                <option value="nature">🌿 Nature</option>
+                                <option value="gaming">🕹️ Gaming Room</option>
+                                <option value="abstract">🎨 Abstract Gradient</option>
+                                <option value="classroom">📚 Classroom</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions mt-xl">
+                        <button class="btn btn-ghost" onclick="goToStep(3)">
+                            <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Back
+                        </button>
+                        <button class="btn btn-glow" onclick="generatePreview()">
+                            <i data-lucide="play" style="width:18px;height:18px"></i>
+                            Generate Preview
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Preview & Export -->
+            <div class="wizard-panel" id="step5">
+                <div class="wizard-panel-inner">
+                    <h2><i data-lucide="monitor-play" style="width:28px;height:28px;color:var(--green)"></i> Preview & Export</h2>
+                    <p class="text-muted mt-sm mb-lg">Your video is ready! Review and export:</p>
+
+                    <div class="preview-loading" id="previewLoading">
+                        <div class="anime-mascot anime-float" style="display:inline-block; margin-bottom:16px;">
+                            <div class="mascot-bubble">🎬 Almost ready, senpai~</div>
+                            <img src="{{ url_for('static', filename='images/mascot_thinking.png') }}" style="width:100px;" alt="Mascot creating">
+                        </div>
+                        <div class="spinner" style="margin: 0 auto;"></div>
+                        <p class="mt-md text-muted">Assembling your video...</p>
+                        <div class="progress-bar mt-md" style="max-width:400px;margin:12px auto 0">
+                            <div class="progress-bar-fill" id="previewProgress" style="width:0%"></div>
+                        </div>
+                    </div>
+
+                    <div class="preview-results" id="previewResults" style="display:none">
+                        <!-- Video Preview with Lip-Sync Character -->
+                        <div class="video-preview glass-card">
+                            <div class="preview-layout">
+
+                                <!-- Anime character stage -->
+                                <div>
+                                    <div class="char-stage-wrap">
+                                        <div class="corner-glow tl"></div>
+                                        <div class="corner-glow tr"></div>
+                                        <div class="corner-glow bl"></div>
+                                        <div class="corner-glow br"></div>
+                                        <canvas id="charCanvas"></canvas>
+                                    </div>
+                                    <div class="char-nameplate" id="charNameplate">Nova — AI Character</div>
+                                    <div class="char-voice-bar" id="voiceBar">
+                                        <span></span><span></span><span></span><span></span><span></span>
+                                    </div>
+                                </div>
+
+                                <!-- Meta + subtitle -->
+                                <div>
+                                    <h3 id="previewTitle" class="mb-sm"></h3>
+                                    <div class="flex gap-md flex-wrap mb-md">
+                                        <span class="badge badge-cyan"  id="previewDuration"></span>
+                                        <span class="badge badge-purple" id="previewCharName"></span>
+                                        <span class="badge badge-green">Non-Copyright ✓</span>
+                                    </div>
+                                    <div class="glass-card" style="padding:14px; min-height:90px;">
+                                        <p class="text-sm text-muted" style="margin-bottom:6px;">🎙 Now saying:</p>
+                                        <p id="previewSubtitle" style="font-size:0.95rem; line-height:1.5; color:var(--text-primary);"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Audio Player -->
+                        <div class="audio-section glass-card mt-lg" id="audioSection" style="display:none">
+                            <h4 class="mb-md"><i data-lucide="volume-2" style="width:18px;height:18px;color:var(--cyan)"></i> Generated Voiceover</h4>
+                            <audio controls id="audioPlayer" style="width:100%"
+                                   onplay="document.getElementById('voiceBar').classList.add('active')"
+                                   onpause="document.getElementById('voiceBar').classList.remove('active')"
+                                   onended="document.getElementById('voiceBar').classList.remove('active')"></audio>
+                        </div>
+
+                        <!-- Export Actions -->
+                        <div class="export-actions mt-xl" style="text-align:center;">
+                            <div class="anime-mascot" style="display:inline-block; margin:0 auto 20px auto;">
+                                <div class="mascot-bubble">🎉 Your video is ready!</div>
+                                <img src="{{ url_for('static', filename='images/mascot_celebrate.png') }}" class="glow-pulse" style="width:120px; border-radius:50%; display:block;" alt="Mascot celebrating">
+                            </div>
+                            <button class="btn btn-primary btn-lg" onclick="saveVideo()">
+                                <i data-lucide="save" style="width:20px;height:20px"></i>
+                                Save Project
+                            </button>
+                            <button class="btn btn-glow btn-lg" onclick="uploadToYouTube()">
+                                <i data-lucide="upload" style="width:20px;height:20px"></i>
+                                Upload to YouTube
+                            </button>
+                        </div>
+
+                        <div class="wizard-actions mt-xl">
+                            <button class="btn btn-ghost" onclick="goToStep(4)">
+                                <i data-lucide="arrow-left" style="width:16px;height:16px"></i> Back
+                            </button>
+                            <a href="/dashboard" class="btn btn-primary">
+                                <i data-lucide="layout-dashboard" style="width:16px;height:16px"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/generator.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lipsync_character.js') }}"></script>
+<script>
+// Init character once preview section becomes visible
+document.addEventListener('DOMContentLoaded', () => {
+    // We init lazily so canvas has correct size when Step 5 shows
+    const observer = new MutationObserver(() => {
+        const res = document.getElementById('previewResults');
+        if (res && res.style.display !== 'none' && !window.animeChar) {
+            initLipSyncCharacter('charCanvas', 'audioPlayer');
+        }
+    });
+    observer.observe(document.getElementById('previewResults') || document.body, {
+        attributes: true, attributeFilter: ['style'], subtree: true
+    });
+    // Also hook the preview button flow
+    const origShow = window.showPreviewResults;
+    window.showPreviewResults = function(...args) {
+        if (origShow) origShow(...args);
+        setTimeout(() => {
+            if (!window.animeChar) initLipSyncCharacter('charCanvas', 'audioPlayer');
+        }, 200);
+    };
+});
+</script>
+{% endblock %}

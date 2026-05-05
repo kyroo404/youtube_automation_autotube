@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block meta_desc %}AutoTube — Turn your ideas into viral YouTube videos. AI-powered research, script generation, animated characters, and voiceover. 100% free.{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+{% endblock %}
+
+{% block body %}
+<!-- Navigation -->
+<nav class="landing-nav" id="landingNav">
+    <div class="container flex-between">
+        <a href="/" class="nav-brand">
+            <svg viewBox="0 0 32 32" fill="none" width="32" height="32">
+                <defs><linearGradient id="ng" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+                <rect width="32" height="32" rx="8" fill="#0a0e27" stroke="url(#ng)" stroke-width="1.5"/>
+                <polygon points="12,8 12,24 26,16" fill="url(#ng)"/>
+            </svg>
+            <span class="brand-text">AutoTube</span>
+        </a>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How It Works</a>
+            <a href="#pricing">Pricing</a>
+            <a href="/login" class="btn btn-primary btn-sm">Get Started</a>
+        </div>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" onclick="toggleMobileMenu()">
+            <i data-lucide="menu" style="width:24px;height:24px"></i>
+        </button>
+    </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+    <a href="#features" onclick="toggleMobileMenu()">Features</a>
+    <a href="#how-it-works" onclick="toggleMobileMenu()">How It Works</a>
+    <a href="#pricing" onclick="toggleMobileMenu()">Pricing</a>
+    <a href="/login" class="btn btn-primary" style="width:100%;margin-top:12px">Get Started</a>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+        <div class="hero-orb hero-orb-3"></div>
+        <div class="hero-grid"></div>
+    </div>
+    <div class="container hero-content">
+        <div class="hero-badge animate-fade-in-up">
+            <i data-lucide="sparkles" style="width:14px;height:14px"></i>
+            AI-Powered • Free Forever
+        </div>
+        <h1 class="hero-title animate-fade-in-up stagger-1">
+            Turn Ideas Into<br>
+            <span class="text-gradient">Viral YouTube Videos</span>
+        </h1>
+        <p class="hero-subtitle animate-fade-in-up stagger-2">
+            AutoTube researches trending topics, writes viral scripts, creates animated characters 
+            with AI voiceover, and generates non-copyright content — all in minutes.
+        </p>
+        <div class="hero-actions animate-fade-in-up stagger-3">
+            <a href="/login" class="btn btn-glow btn-lg">
+                <i data-lucide="zap" style="width:20px;height:20px"></i>
+                Start Creating Free
+            </a>
+            <a href="#how-it-works" class="btn btn-ghost btn-lg">
+                <i data-lucide="play-circle" style="width:20px;height:20px"></i>
+                See How It Works
+            </a>
+        </div>
+        <div class="hero-stats animate-fade-in-up stagger-4">
+            <div class="hero-stat">
+                <span class="hero-stat-value">100%</span>
+                <span class="hero-stat-label">Free</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">AI</span>
+                <span class="hero-stat-label">Research</span>
+            </div>
+            <div class="hero-stat-divider"></div>
+            <div class="hero-stat">
+                <span class="hero-stat-value">0</span>
+                <span class="hero-stat-label">Copyright Issues</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating dashboard mockup -->
+    <div class="hero-mockup animate-fade-in-up stagger-5">
+        <div class="mockup-window">
+            <div class="mockup-header">
+                <div class="mockup-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <span class="mockup-title">AutoTube Dashboard</span>
+            </div>
+            <div class="mockup-body">
+                <div class="mockup-sidebar">
+                    <div class="mockup-nav-item active"></div>
+                    <div class="mockup-nav-item"></div>
+                    <div class="mockup-nav-item"></div>
+                    <div class="mockup-nav-item"></div>
+                </div>
+                <div class="mockup-main">
+                    <div class="mockup-stat-row">
+                        <div class="mockup-stat-card"></div>
+                        <div class="mockup-stat-card"></div>
+                        <div class="mockup-stat-card"></div>
+                    </div>
+                    <div class="mockup-content-area">
+                        <div class="mockup-video-card"></div>
+                        <div class="mockup-video-card"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works -->
+<section class="section" id="how-it-works">
+    <div class="container">
+        <div class="text-center mb-xl">
+            <h2 class="reveal">How It Works</h2>
+            <p class="text-muted text-lg mt-md reveal">Four simple steps from idea to viral video</p>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card glass-card reveal stagger-1">
+                <div class="step-number">01</div>
+                <div class="step-icon-wrap"><i data-lucide="search" class="step-icon"></i></div>
+                <h3>AI Research</h3>
+                <p>Enter your topic. Our AI researches trending angles, viral hooks, key statistics, and audience insights using advanced LLM technology.</p>
+            </div>
+            <div class="step-connector reveal stagger-2">
+                <i data-lucide="arrow-right" style="width:24px;height:24px;color:var(--cyan)"></i>
+            </div>
+            <div class="step-card glass-card reveal stagger-2">
+                <div class="step-number">02</div>
+                <div class="step-icon-wrap"><i data-lucide="file-text" class="step-icon"></i></div>
+                <h3>Script Writing</h3>
+                <p>AI generates a viral script with hooks, storytelling structure, SEO-optimized title, description, tags, and thumbnail ideas.</p>
+            </div>
+            <div class="step-connector reveal stagger-3">
+                <i data-lucide="arrow-right" style="width:24px;height:24px;color:var(--purple)"></i>
+            </div>
+            <div class="step-card glass-card reveal stagger-3">
+                <div class="step-number">03</div>
+                <div class="step-icon-wrap"><i data-lucide="user" class="step-icon"></i></div>
+                <h3>Animate & Voice</h3>
+                <p>Choose an animated character, select a voice style, and let the AI bring your script to life with professional narration.</p>
+            </div>
+            <div class="step-connector reveal stagger-4">
+                <i data-lucide="arrow-right" style="width:24px;height:24px;color:var(--magenta)"></i>
+            </div>
+            <div class="step-card glass-card reveal stagger-4">
+                <div class="step-number">04</div>
+                <div class="step-icon-wrap"><i data-lucide="upload" class="step-icon"></i></div>
+                <h3>Publish</h3>
+                <p>Preview your video, download it, or upload directly to your YouTube channel. All content is 100% original and non-copyright.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features -->
+<section class="section section-features" id="features">
+    <div class="container">
+        <div class="text-center mb-xl">
+            <h2 class="reveal">Powerful Features</h2>
+            <p class="text-muted text-lg mt-md reveal">Everything you need to create viral content</p>
+        </div>
+        <div class="grid grid-3 features-grid">
+            <div class="feature-card glass-card reveal stagger-1">
+                <div class="feature-icon" style="background:var(--cyan-dim)">
+                    <i data-lucide="brain" style="color:var(--cyan)"></i>
+                </div>
+                <h4>AI Deep Research</h4>
+                <p>Gemini-powered research engine analyzes trends, competitor content, and viral patterns before writing a single word.</p>
+            </div>
+            <div class="feature-card glass-card reveal stagger-2">
+                <div class="feature-icon" style="background:var(--purple-dim)">
+                    <i data-lucide="pen-tool" style="color:var(--purple)"></i>
+                </div>
+                <h4>Viral Script Writing</h4>
+                <p>AI writes engaging scripts with proven viral hooks, storytelling arcs, and calls-to-action that convert viewers.</p>
+            </div>
+            <div class="feature-card glass-card reveal stagger-3">
+                <div class="feature-icon" style="background:var(--magenta-dim)">
+                    <i data-lucide="smile" style="color:var(--magenta)"></i>
+                </div>
+                <h4>Animated Characters</h4>
+                <p>Choose from multiple animated character styles to narrate your content. No face cam needed.</p>
+            </div>
+            <div class="feature-card glass-card reveal stagger-4">
+                <div class="feature-icon" style="background:var(--green-dim)">
+                    <i data-lucide="mic" style="color:var(--green)"></i>
+                </div>
+                <h4>AI Voiceover</h4>
+                <p>Natural-sounding text-to-speech voices in multiple styles — energetic, calm, dramatic, or professional.</p>
+            </div>
+            <div class="feature-card glass-card reveal stagger-5">
+                <div class="feature-icon" style="background:var(--amber-dim)">
+                    <i data-lucide="shield-check" style="color:var(--amber)"></i>
+                </div>
+                <h4>Non-Copyright Content</h4>
+                <p>Every piece of content is AI-generated and 100% original. No copyright strikes, no worries. Ever.</p>
+            </div>
+            <div class="feature-card glass-card reveal stagger-6">
+                <div class="feature-icon" style="background:var(--cyan-dim)">
+                    <i data-lucide="rocket" style="color:var(--cyan)"></i>
+                </div>
+                <h4>One-Click Upload</h4>
+                <p>Connect your YouTube account and upload directly. Title, description, tags — everything is pre-filled by AI.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section class="section" id="pricing">
+    <div class="container">
+        <div class="text-center mb-xl">
+            <h2 class="reveal">Simple Pricing</h2>
+            <p class="text-muted text-lg mt-md reveal">Start creating for free. No credit card required.</p>
+        </div>
+        <div class="pricing-center reveal">
+            <div class="pricing-card glass-card">
+                <div class="pricing-badge">🚀 LAUNCH OFFER</div>
+                <h3 class="pricing-plan">Free Forever</h3>
+                <div class="pricing-price">
+                    <span class="price-currency">$</span>
+                    <span class="price-value">0</span>
+                    <span class="price-period">/month</span>
+                </div>
+                <p class="pricing-desc">Everything you need to start your YouTube journey</p>
+                <ul class="pricing-features">
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> AI Research Engine</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> Viral Script Generation</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> Animated Characters</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> AI Voiceover</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> Non-Copyright Content</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> YouTube Integration</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> Unlimited Projects</li>
+                    <li><i data-lucide="check" style="width:18px;height:18px;color:var(--green)"></i> Community Support</li>
+                </ul>
+                <a href="/login" class="btn btn-glow" style="width:100%">
+                    <i data-lucide="zap" style="width:18px;height:18px"></i>
+                    Get Started Free
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="landing-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="flex gap-sm" style="align-items:center">
+                    <svg viewBox="0 0 32 32" fill="none" width="28" height="28">
+                        <defs><linearGradient id="fg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00d4ff"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs>
+                        <rect width="32" height="32" rx="8" fill="#0a0e27" stroke="url(#fg)" stroke-width="1.5"/>
+                        <polygon points="12,8 12,24 26,16" fill="url(#fg)"/>
+                    </svg>
+                    <span style="font-family:'Outfit';font-weight:700;font-size:1.2rem">AutoTube</span>
+                </div>
+                <p class="text-muted text-sm mt-md">AI-powered YouTube automation platform.<br>Create viral content in minutes.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Product</h4>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            <div class="footer-links">
+                <h4>Company</h4>
+                <a href="#">About</a>
+                <a href="#">Contact</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="text-muted text-sm">© 2026 AutoTube. All rights reserved.</p>
+            <p class="footer-credit">
+                made with <span class="footer-heart">❤️</span> by <span class="text-gradient" style="font-weight:700">Sambhav</span>
+            </p>
+        </div>
+    </div>
+</footer>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/landing.js') }}"></script>
+{% endblock %}

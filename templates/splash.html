@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoTube — Made with ❤️ by Sambhav</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/splash.css') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='images/favicon.svg') }}">
+</head>
+<body class="splash-body">
+    <div class="splash-container" id="splashContainer">
+        <!-- Particle background -->
+        <canvas id="particleCanvas" class="particle-canvas"></canvas>
+
+        <!-- Logo animation -->
+        <div class="splash-logo-wrap" id="logoWrap">
+            <div class="splash-logo-glow"></div>
+            <div class="splash-logo">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" class="splash-icon">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#00d4ff"/>
+                            <stop offset="100%" stop-color="#7c3aed"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="80" height="80" rx="20" fill="#0a0e27" stroke="url(#logoGrad)" stroke-width="2"/>
+                    <polygon points="30,20 30,60 62,40" fill="url(#logoGrad)"/>
+                </svg>
+            </div>
+            <h1 class="splash-title" id="splashTitle">AutoTube</h1>
+            <p class="splash-tagline" id="splashTagline">AI-Powered YouTube Automation</p>
+        </div>
+
+        <!-- Made with love -->
+        <div class="splash-credit" id="splashCredit">
+            <span class="credit-text">made with</span>
+            <span class="credit-heart">❤️</span>
+            <span class="credit-name">by Sambhav</span>
+        </div>
+
+        <!-- Skip button -->
+        <button class="splash-skip" id="skipBtn" onclick="skipSplash()">
+            Skip <i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+        </button>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="{{ url_for('static', filename='js/splash.js') }}"></script>
+</body>
+</html>
